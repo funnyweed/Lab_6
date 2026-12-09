@@ -1,0 +1,47 @@
+{
+  "1": {
+    "id": 1,
+    "date": "2026-10-05",
+    "product": "АИ-92",
+    "volume": 2400.0,
+    "destination": "НПЗ Омск",
+    "transport": "жд",
+    "status": "доставлено"
+  },
+  "2": {
+    "id": 2,
+    "date": "2026-11-02",
+    "product": "ДТ",
+    "volume": 5100.0,
+    "destination": "Станция Войновка",
+    "transport": "жд",
+    "status": "в пути"
+  },
+  "3": {
+    "id": 3,
+    "date": "2026-11-18",
+    "product": "АИ-95",
+    "volume": 1800.0,
+    "destination": "НПЗ Омск",
+    "transport": "авто",
+    "status": "погрузка"
+  },
+  "4": {
+    "id": 4,
+    "date": "2026-11-20",
+    "product": "мазут М-100",
+    "volume": 7300.0,
+    "destination": "Порт Приморск",
+    "transport": "вода",
+    "status": "план"
+  },
+  "5": {
+    "id": 5,
+    "date": "2026-11-25",
+    "product": "СУГ",
+    "volume": 900.0,
+    "destination": "ГНС Челябинск",
+    "transport": "авто",
+    "status": "погрузка"
+  }
+}
