@@ -43,7 +43,8 @@ def _save_dicts():
 
 
 def add_reference(name, value):
-    """Пополнение справочника: значение в множество + сохранение на диск.
+    """
+    Пополнение справочника: значение в множество + сохранение на диск.
 
     Возвращает True, если значение действительно новое.
     """
@@ -58,7 +59,7 @@ def add_reference(name, value):
 
 
 def remove_reference(name, value):
-    """Удаление значения из справочника (задание 5.2 № 1).
+    """Удаление значения из справочника.
 
     Возвращает True, если значение было удалено.
     Проверка ссылок выполняется на уровне меню (там есть Registry),
@@ -92,28 +93,3 @@ def make_shipment(shipment_id, date, product, volume, destination, transport, st
         "transport": transport,
         "status": status,
     }
-
-def _save_dicts():
-    with open(DICT_PATH, "w", encoding="utf-8") as fh:
-        json.dump({k: sorted(v) for k, v in DICTS.items()},
-            fh, ensure_ascii=False, indent=2)
-
-def add_reference(name, value):
-    if name not in DICTS:
-        raise KeyError(f"нет такого справочника: {name!r}")
-    if value in DICTS[name]:
-        return False
-    DICTS[name].add(value)
-    _save_dicts()
-    return True
-
-def remove_reference(name, value):
-# Слой справочника: убирает значение из DICTS и пишет dicts.json.
-# Ссылки записей НЕ трогает — это слой индексов (Registry.remove_reference).
-    if name not in DICTS:
-        raise KeyError(f"нет такого справочника: {name!r}")
-    if value not in DICTS[name]:
-        return False
-    DICTS[name].discard(value)
-    _save_dicts()
-    return True

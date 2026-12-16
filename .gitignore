@@ -1,2 +1,8 @@
-.vscode
-__pycache__
+.pytest_cache/
+__pycache__/
+*.pyc
+summary.json
+summary_test.json
+summary_empty.json
+shipments_test.json
+shipments_empty_test.json

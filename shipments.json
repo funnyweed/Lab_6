@@ -43,14 +43,5 @@
     "destination": "ГНС Челябинск",
     "transport": "авто",
     "status": "план"
-  },
-  "6": {
-    "id": 6,
-    "date": "2026-12-10",
-    "product": "ДТ",
-    "volume": 10.0,
-    "destination": "Махачкала",
-    "transport": "авто",
-    "status": "в пути"
   }
 }

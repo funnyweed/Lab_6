@@ -1,7 +1,7 @@
 import json
 import os
 
-from models import make_shipment, add_reference, PRODUCTS
+from models import make_shipment, add_reference, PRODUCTS, DICTS, _save_dicts
 from storage import Registry
 from search import multi, by_product, by_status, by_destination
 from sorting import sort_by_keys, binary_search
@@ -23,6 +23,11 @@ for date, product, volume, dest, transport, status in _demo:
     reg.add(make_shipment(reg.next_id(), date, product, volume, dest, transport, status))  
 
 results = []
+
+
+if "Керосин ТС-1" in DICTS["products"]:
+    DICTS["products"].discard("Керосин ТС-1")
+    _save_dicts()
 
 # Ожидалось, что fn() бросит exc. Если нет или не тот тип — AssertionError.
 def raises(exc, fn):
@@ -66,7 +71,7 @@ def t04_add_reference_twice(): # повторное пополнение — Fal
     raises(KeyError, lambda: add_reference("no_such", "x"))
 
 def t05_shipment_after_refill(): # пополнение работает без перезапуска
-    rec = make_shipment(reg.next_id(), "2026-11-30", "Керосин ТС-1", 1200, "НПЗ Омск", "жд", "план")
+    rec = make_shipment(reg.next_id(), "2026-11-30", "Керосин ТС-1", 1200, "Порт Приморск", "жд", "план")
     assert rec["product"] == "Керосин ТС-1"
     raises(ValueError, lambda: make_shipment(99, "2026-11-30", "Керосин ТС-2",
     100, "НПЗ Омск", "жд", "план"))
@@ -107,7 +112,6 @@ def t07_delete_last_id(): # после t09/t10: сводка снята по п�
     assert reg.by_product["АИ-92"] == {1}
 
 def t11_new_ops(): # 5.2 №1–№4, №7: edit, remove_reference, export,
-    binary_search
     assert reg.edit(5, status="погрузка") is True
     assert 5 not in reg.by_status.get("план", set())
     assert 5 in reg.by_status["погрузка"]
@@ -131,4 +135,4 @@ for fn in (t01_multi_empty, t02_multi_one_criterion, t03_copy_not_link,
 
 for name, ok, why in results:
     print(f"ok {name}" if ok else f"FAIL {name} — {why}")
-    print(f"пройдено {sum(1 for _, ok, _ in results if ok)} из {len(results)}")
+print(f"пройдено {sum(1 for _, ok, _ in results if ok)} из {len(results)}")

@@ -12,10 +12,6 @@ def by_product(reg, value):
     return set(reg.by_product.get(value, ()))
 
 
-def by_destination(reg, value):
-    return set(reg.by_destination.get(value, ()))
-
-
 def by_status(reg, value):
     return set(reg.by_status.get(value, ()))
 
@@ -33,7 +29,7 @@ def by_destination_exact(reg, value):
     return set(reg.by_destination.get(value, ()))
 
 def by_destination(reg, value):
-# Подстрока пункта назначения (5.2 №3). Точный индекс не подходит:
+# Подстрока пункта назначения. Точный индекс не подходит:
 # под каждый запрос пришлось бы строить новый словарь ключей —
 # это перестройка (ротация) словаря, а не индекс. Честный ответ —
 # проход по records с `in`, O(n) на запрос.
@@ -42,12 +38,6 @@ def by_destination(reg, value):
         return set()
     return {sid for sid, rec in reg.records.items()
     if needle in rec["destination"]}
-
-
-def multi(reg, *, product=None, destination=None, status=None):
-    ...
-    if destination:
-        sets.append(by_destination(reg, destination)) # подстрока, O(n)
 
 
 def by_volume_range(reg, lo, hi):
